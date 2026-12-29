@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Alexander Noteno Medina | Portafolio Tecnológico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070B14;
+      --bg-surface: #0C1220;
+      --bg-card: #111827;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --accent-cobalt: #3B82F6;
+      --accent-sky: #38BDF8;
+      --accent-emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    .nav-link.active {
+      color: #38BDF8;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3B82F6, #38BDF8, #10B981);
+      z-index: 60;
+      width: 0%;
+      transition: width 0.08s linear;
+    }
+
+    #node-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-backdrop {
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
+  <div id="progress-bar" class="progress-bar"></div>
+  <canvas id="node-canvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#070B14]/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center font-display font-bold text-slate-950 shadow-lg shadow-blue-500/20">
+          JN
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <span class="block font-display font-bold text-white text-sm tracking-tight group-hover:text-sky-400 transition-colors">Juan Alexander Noteno</span>
+          <span class="block font-mono-tech text-[11px] text-slate-400">Ingeniería &amp; Soluciones TI</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#perfil" class="nav-link hover:text-white transition-colors">Perfil</a>
+        <a href="#experiencia" class="nav-link hover:text-white transition-colors">Experiencia</a>
+        <a href="#servicios" class="nav-link hover:text-white transition-colors">Servicios</a>
+        <a href="#proyectos" class="nav-link hover:text-white transition-colors">Proyectos</a>
+        <a href="#certificaciones" class="nav-link hover:text-white transition-colors">Certificaciones</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a data-wa-link="Hola Juan, vi tu portafolio y me interesa conversar sobre un proyecto o servicio." href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition-all text-sm font-semibold">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          WhatsApp
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white" aria-label="Abrir menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#070B14]/95 px-5 py-4 space-y-3">
+      <a href="#perfil" class="block text-slate-200 hover:text-sky-400 font-medium py-1">Perfil</a>
+      <a href="#experiencia" class="block text-slate-200 hover:text-sky-400 font-medium py-1">Experiencia</a>
+      <a href="#servicios" class="block text-slate-200 hover:text-sky-400 font-medium py-1">Servicios</a>
+      <a href="#proyectos" class="block text-slate-200 hover:text-sky-400 font-medium py-1">Proyectos</a>
+      <a href="#certificaciones" class="block text-slate-200 hover:text-sky-400 font-medium py-1">Certificaciones</a>
+      <a data-wa-link="Hola Juan, vi tu portafolio y me interesa uno de tus servicios." href="#" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex w-full justify-center items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm">
+        WhatsApp Directo
+      </a>
+    </div>
+  </header>
+
+  <main class="content-layer pt-20">
+    <!-- Hero Section -->
+    <section id="inicio" class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-20 lg:pt-24 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-mono-tech">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Disponible para proyectos web, sistemas y soporte TI
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white leading-[1.1] tracking-tight">
+            Juan Alexander <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">Noteno Medina</span>
+          </h1>
+
+          <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Desarrollo de <strong class="text-white font-semibold">páginas web interactivas en HTML a medida</strong>, sistemas de inventario y pedidos, y <strong class="text-white font-semibold">formateo y soporte técnico para CPUs y laptops</strong>.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#proyectos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
+              Ver Proyectos
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a data-wa-link="Hola Juan, vi tu portafolio y deseo consultar por tus servicios." href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold shadow-lg shadow-emerald-500/20 transition-all">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+              WhatsApp Directo
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <p class="font-mono-tech text-xs text-sky-400 uppercase tracking-wider">Resumen Ejecutivo</p>
+                <h2 class="text-xl font-bold text-white mt-1">Perfil Tecnológico</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-mono-tech">Verificado</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <p class="text-3xl font-display font-bold text-white">3</p>
+                <p class="text-xs text-slate-400 mt-1">Proyectos implementados</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <p class="text-3xl font-display font-bold text-sky-400">TI</p>
+                <p class="text-xs text-slate-400 mt-1">Soporte, Web &amp; Help Desk</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-white">Certificado Único Laboral vigente</p>
+                <p class="text-xs text-slate-400 mt-0.5">Vigencia: Nov 2026 – Feb 2027</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+              <span>Contacto directo:</span>
+              <a data-wa-link="Hola Juan, te escribo desde tu portafolio web." href="#" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-emerald-300 hover:underline">+51 980 246 587</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perfil y Competencias -->
+    <section id="perfil" class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+      <div class="mb-8">
+        <p class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">01 // Perfil &amp; Competencias</p>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Enfoque Técnico</h2>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Categorías de competencias">
+          <button type="button" data-skill-tab="desarrollo" class="skill-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white">Desarrollo Web &amp; Sistemas</button>
+          <button type="button" data-skill-tab="soporte" class="skill-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:text-white">Soporte TI &amp; Hardware</button>
+          <button type="button" data-skill-tab="gestion" class="skill-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:text-white">Gestión &amp; Datos</button>
+        </div>
+
+        <div id="skills-panel" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section id="experiencia" class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+      <div class="mb-10">
+        <p class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">02 // Trayectoria</p>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Experiencia Laboral</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6 sm:p-7 md:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-xl font-bold text-white">MPC Ingenieros S.A.C.</h3>
+              <p class="text-sm text-sky-400 font-medium">Prácticas Profesionales — Sistemas &amp; Soporte</p>
+            </div>
+            <span class="font-mono-tech text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 w-fit">Consolidado</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-900/75 border border-slate-800">
+              <p class="font-mono-tech text-xs text-emerald-400 mb-1">Sub-hito 01</p>
+              <h4 class="font-semibold text-white">Terminal I</h4>
+              <p class="text-sm text-slate-400 mt-1">Apoyo en control de activos, registro de materiales y soporte operativo interno.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/75 border border-slate-800">
+              <p class="font-mono-tech text-xs text-emerald-400 mb-1">Sub-hito 02</p>
+              <h4 class="font-semibold text-white">Terminal II</h4>
+              <p class="text-sm text-slate-400 mt-1">Seguimiento de movimientos de inventario, verificación de equipos y atención técnica.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <p class="font-mono-tech text-xs text-sky-400 mb-2">Sector Público</p>
+          <h3 class="text-lg font-bold text-white">Municipalidad Provincial de Hualgayoc</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Apoyo administrativo y tecnológico en procesos institucionales, gestión documental y soporte a usuarios.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <p class="font-mono-tech text-xs text-sky-400 mb-2">Área Especializada</p>
+          <h3 class="text-lg font-bold text-white">Gerencia de Rentas y Tributación</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Soporte operativo en sistemas de consulta, ordenamiento de información y atención orientada al usuario.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+      <div class="mb-10">
+        <p class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">03 // Soluciones</p>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Servicios Tecnológicos</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Páginas Web Interactivas en HTML</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Diseño y desarrollo personalizado según lo que solicite el cliente: sitios modernos, responsivos y listos para publicar.
+            </p>
+          </div>
+          <a data-wa-link="Hola Juan, me interesa el servicio de página web interactiva en HTML." href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 text-sm font-semibold transition-all">
+            Consultar por WhatsApp
+          </a>
+        </article>
+
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Formateo de CPUs y Laptops</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Instalación limpia de sistema operativo, controladores, programas esenciales y optimización para un rendimiento rápido y estable.
+            </p>
+          </div>
+          <a data-wa-link="Hola Juan, me interesa el servicio de formateo para mi CPU o laptop." href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 text-sm font-semibold transition-all">
+            Consultar por WhatsApp
+          </a>
+        </article>
+
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Sistemas de Inventario y Pedidos</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Control de stock, entradas/salidas, alertas de reposición y gestión ordenada de pedidos para negocios y empresas.
+            </p>
+          </div>
+          <a data-wa-link="Hola Juan, me interesa un sistema de inventario o pedidos para mi negocio." href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 text-sm font-semibold transition-all">
+            Consultar por WhatsApp
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">04 // Portafolio</p>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Proyectos Destacados</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-project-filter="todos" class="project-filter px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white transition-all">Todos (3)</button>
+          <button type="button" data-project-filter="inventario" class="project-filter px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition-all">Inventario (2)</button>
+          <button type="button" data-project-filter="pedidos" class="project-filter px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition-all">Pedidos (1)</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Certificaciones -->
+    <section id="certificaciones" class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">05 // Formación</p>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Certificaciones</h2>
+        </div>
+
+        <input id="cert-search" type="search" placeholder="Buscar certificación..." class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+      </div>
+
+      <div id="certs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="content-layer border-t border-slate-800/80 mt-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <p>&copy; <span id="year"></span> Juan Alexander Noteno Medina. Todos los derechos reservados.</p>
+      <a data-wa-link="Hola Juan, vi tu portafolio y me gustaría contactarte." href="#" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-emerald-400 hover:text-emerald-300">
+        WhatsApp: +51 980 246 587
+      </a>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a data-wa-link="Hola Juan, vi tu portafolio y quiero enviarte un mensaje directo." href="#" target="_blank" rel="noopener noreferrer" aria-label="Enviar mensaje directo por WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xl shadow-emerald-500/30 flex items-center justify-center transition-transform hover:scale-105">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+  </a>
+
+  <!-- Modal Detalle de Proyecto -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 sm:p-7 relative bg-[#0C1220]">
+      <button id="close-modal" type="button" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Cerrar modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <p id="modal-category" class="font-mono-tech text-xs text-sky-400 uppercase tracking-wider"></p>
+      <h3 id="modal-title" class="text-2xl font-display font-bold text-white mt-1"></h3>
+      <p id="modal-desc" class="text-sm text-slate-300 mt-3 leading-relaxed"></p>
+      <ul id="modal-features" class="mt-4 space-y-2 text-sm text-slate-300"></ul>
+      <div class="mt-6 flex justify-end gap-3">
+        <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
+          Consultar proyecto
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuración centralizada de WhatsApp (formato internacional sin +, espacios ni guiones)
+    const WHATSAPP_NUMBER = "51980246587";
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    document.querySelectorAll("[data-wa-link]").forEach((el) => {
+      const msg = el.getAttribute("data-wa-link") || "Hola Juan, vi tu portafolio y me interesa contactarte.";
+      el.href = buildWhatsAppUrl(msg);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileBtn?.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Barra de progreso y scrollspy
+    const progressBar = document.getElementById("progress-bar");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("main section[id]");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+      }
+
+      let currentId = "";
+      sections.forEach((sec) => {
+        if (scrollTop >= sec.offsetTop - 130) {
+          currentId = sec.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    });
+
+    // Competencias interactivas
+    const skillsData = {
+      desarrollo: [
+        { title: "HTML5 & CSS3 Interactivo", desc: "Interfaces responsivas, limpias y adaptadas a las necesidades del cliente." },
+        { title: "JavaScript Dinámico", desc: "Filtros en vivo, modales técnicos, animaciones y flujos interactivos." },
+        { title: "Sistemas de Inventario y Pedidos", desc: "Estructuras prácticas para control de stock, alertas y seguimiento." }
+      ],
+      soporte: [
+        { title: "Formateo de CPUs y Laptops", desc: "Instalación limpia, configuración de drivers y optimización de equipos." },
+        { title: "Asistente de Help Desk", desc: "Atención a incidencias, soporte a usuarios y diagnóstico técnico." },
+        { title: "Redes y Fundamentos Cisco", desc: "Conocimientos en conectividad, configuración básica y resolución de fallas." }
+      ],
+      gestion: [
+        { title: "Control de Activos", desc: "Registro de equipos, materiales y movimientos internos." },
+        { title: "Reportes y Seguimiento", desc: "Organización clara de entradas, salidas y estados de atención." },
+        { title: "Atención en Sector Público y Privado", desc: "Experiencia en entornos municipales y empresariales." }
+      ]
+    };
+
+    function renderSkills(category) {
+      const panel = document.getElementById("skills-panel");
+      if (!panel) return;
+      const items = skillsData[category] || [];
+      panel.innerHTML = items.map((item) => `
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-sky-500/40 transition-colors">
+          <h4 class="font-semibold text-white text-sm">${item.title}</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".skill-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".skill-tab").forEach((b) => {
+          b.className = "skill-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:text-white";
+        });
+        btn.className = "skill-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white";
+        renderSkills(btn.getAttribute("data-skill-tab"));
+      });
+    });
+    renderSkills("desarrollo");
+
+    // Proyectos (exactamente 3)
+    const projectsData = [
+      {
+        id: "licoreria",
+        category: "inventario",
+        categoryLabel: "Sistema de Inventario",
+        title: "Sistema de Inventario para Licorería",
+        summary: "Control de stock, entradas y salidas, alertas de reposición, reportes y categorías de productos.",
+        features: [
+          "Registro de entradas y salidas en tiempo real",
+          "Alertas de stock bajo para reposición oportuna",
+          "Organización por categorías y reportes claros"
+        ]
+      },
+      {
+        id: "mpc",
+        category: "inventario",
+        categoryLabel: "Sistema de Inventario",
+        title: "Sistema de Inventario para MPC Ingenieros S.A.C.",
+        summary: "Control de equipos, materiales, activos y movimientos internos alineado con Terminal I y Terminal II.",
+        features: [
+          "Trazabilidad de equipos y materiales internos",
+          "Gestión alineada a Terminal I y Terminal II",
+          "Registro ordenado de asignaciones y movimientos"
+        ]
+      },
+      {
+        id: "pasteleria",
+        category: "pedidos",
+        categoryLabel: "Sistema de Pedidos",
+        title: "Sistema de Pedidos para Pastelería",
+        summary: "Gestión de pedidos, catálogo de productos, estados de atención y resumen para administración y entrega.",
+        features: [
+          "Catálogo visual para registro ágil de pedidos",
+          "Seguimiento por estados de preparación y entrega",
+          "Resumen operativo para administración diaria"
+        ]
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projects-grid");
+    const modal = document.getElementById("project-modal");
+    const closeModalBtn = document.getElementById("close-modal");
+
+    function openProjectModal(project) {
+      document.getElementById("modal-category").textContent = project.categoryLabel;
+      document.getElementById("modal-title").textContent = project.title;
+      document.getElementById("modal-desc").textContent = project.summary;
+      document.getElementById("modal-features").innerHTML = project.features
+        .map((f) => `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">&#10003;</span><span>${f}</span></li>`)
+        .join("");
+      document.getElementById("modal-wa-btn").href = buildWhatsAppUrl(`Hola Juan, vi tu proyecto "${project.title}" y me gustaría más información.`);
+      modal.classList.remove("hidden");
+    }
+
+    closeModalBtn?.addEventListener("click", () => modal.classList.add("hidden"));
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+
+    function renderProjects(filter = "todos") {
+      if (!projectsGrid) return;
+      const filtered = filter === "todos" ? projectsData : projectsData.filter((p) => p.category === filter);
+      projectsGrid.innerHTML = filtered.map((p) => `
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">${p.categoryLabel}</span>
+            <h3 class="text-lg font-bold text-white mt-4">${p.title}</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${p.summary}</p>
+          </div>
+          <button type="button" data-open-project="${p.id}" class="mt-6 w-full px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-colors">
+            Ver detalles técnicos
+          </button>
+        </article>
+      `).join("");
+
+      projectsGrid.querySelectorAll("[data-open-project]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const project = projectsData.find((p) => p.id === btn.getAttribute("data-open-project"));
+          if (project) openProjectModal(project);
+        });
+      });
+    }
+
+    document.querySelectorAll(".project-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".project-filter").forEach((b) => {
+          b.className = "project-filter px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition-all";
+        });
+        btn.className = "project-filter px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white transition-all";
+        renderProjects(btn.getAttribute("data-project-filter"));
+      });
+    });
+    renderProjects("todos");
+
+    // Certificaciones con buscador
+    const certsData = [
+      { title: "Asistente de Help Desk (UCV)", tag: "Soporte TI", detail: "Certificaciones consolidadas en atención y soporte técnico al usuario." },
+      { title: "Certificaciones Cisco", tag: "Redes", detail: "Formación en fundamentos de redes, conectividad y arquitectura TI." },
+      { title: "Formación Complementaria", tag: "Complementaria", detail: "Herramientas digitales, gestión tecnológica y mejora continua." }
+    ];
+
+    function renderCerts(query = "") {
+      const grid = document.getElementById("certs-grid");
+      if (!grid) return;
+      const q = query.trim().toLowerCase();
+      const filtered = certsData.filter((c) =>
+        c.title.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q) || c.detail.toLowerCase().includes(q)
+      );
+      grid.innerHTML = filtered.length
+        ? filtered.map((c) => `
+            <div class="glass-card rounded-2xl p-5">
+              <span class="font-mono-tech text-[11px] text-emerald-400 uppercase">${c.tag}</span>
+              <h3 class="text-base font-bold text-white mt-1.5">${c.title}</h3>
+              <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">${c.detail}</p>
+            </div>
+          `).join("")
+        : `<p class="text-sm text-slate-400 col-span-full">No se encontraron certificaciones que coincidan con "${query}".</p>`;
+    }
+
+    document.getElementById("cert-search")?.addEventListener("input", (e) => renderCerts(e.target.value));
+    renderCerts();
+
+    // Canvas sutil de nodos interactivos
+    const canvas = document.getElementById("node-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const nodes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 0.8
+    }));
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function animateNodes() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.5)";
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 130) * 0.16})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNodes);
+    }
+    animateNodes();
+  </script>
+</body>
+</html>
