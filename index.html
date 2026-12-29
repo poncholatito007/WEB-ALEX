@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Alexander Noteno Medina | Ingeniero de Sistemas Titulado</title>
+    
+    <!-- Google Fonts: Orbitron (Sci-Fi/Tech), Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'Space Grotesk', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#050816',
+                            surface: '#0b1120',
+                            cyan: '#00f0ff',
+                            blue: '#3b82f6',
+                            violet: '#8b5cf6',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================
+           ESTILOS PERSONALIZADOS CYBERPUNK / SCI-FI
+           ========================================= */
+        :root {
+            --bg-dark: #050816;
+            --bg-card: rgba(11, 17, 32, 0.72);
+            --cyan: #00f0ff;
+            --blue: #3b82f6;
+            --violet: #8b5cf6;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.15), 0 12px 40px rgba(0, 0, 0, 0.45);
+            transform: translateY(-3px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00f0ff, #3b82f6, #8b5cf6, #00f0ff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s linear infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background-color: var(--cyan);
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-cyber {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-cyber:hover::before {
+            left: 100%;
+        }
+
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050816;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f0ff, #8b5cf6);
+            border-radius: 4px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            #particles-canvas, nav, #terminal-section, .no-print, #toast {
+                display: none !important;
+            }
+            .glass-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+                break-inside: avoid;
+                transform: none !important;
+            }
+            .gradient-text {
+                -webkit-text-fill-color: #0f172a !important;
+                color: #0f172a !important;
+            }
+            .text-slate-300, .text-slate-400 {
+                color: #334155 !important;
+            }
+            .text-cyber-cyan, .text-cyan-400, .text-blue-400, .text-violet-400, .text-emerald-400 {
+                color: #0369a1 !important;
+            }
+            section {
+                padding-top: 1.25rem !important;
+                padding-bottom: 1.25rem !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased cyber-grid relative selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Canvas interactivo de partículas -->
+    <canvas id="particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Orbes de luz de fondo -->
+    <div class="fixed top-20 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div class="fixed bottom-20 -right-32 w-96 h-96 bg-violet-600/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card border-cyan-400/60 px-5 py-3 rounded-xl flex items-center gap-3 shadow-lg shadow-cyan-500/20">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message" class="font-mono text-sm text-white">Copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Navbar Fija -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#050816]/85 backdrop-blur-md border-b border-cyan-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#perfil" class="flex items-center gap-2 group">
+                    <span class="font-display font-bold text-xl sm:text-2xl tracking-wider text-white group-hover:text-cyan-400 transition-colors">
+                        <span class="text-cyan-400">&lt;</span>JN <span class="text-violet-400">/&gt;</span>
+                    </span>
+                    <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
+                        v2026.2
+                    </span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#perfil" class="hover:text-cyan-400 transition-colors">Perfil</a>
+                    <a href="#experiencia" class="hover:text-cyan-400 transition-colors">Experiencia</a>
+                    <a href="#proyectos" class="hover:text-cyan-400 transition-colors">Proyectos</a>
+                    <a href="#educacion" class="hover:text-cyan-400 transition-colors">Educación</a>
+                    <a href="#certificaciones" class="hover:text-cyan-400 transition-colors">Certificaciones</a>
+                    <a href="#habilidades" class="hover:text-cyan-400 transition-colors">Habilidades</a>
+                    <a href="#contacto" class="hover:text-cyan-400 transition-colors">Contacto</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0b1120]/95 backdrop-blur-xl border-b border-cyan-500/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#perfil" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Perfil</a>
+            <a href="#experiencia" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Experiencia</a>
+            <a href="#proyectos" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Proyectos</a>
+            <a href="#educacion" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Educación</a>
+            <a href="#certificaciones" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Certificaciones</a>
+            <a href="#habilidades" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Habilidades</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-medium">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-20 sm:pt-24">
+
+        <!-- =========================================
+             1. HERO / PERFIL EJECUTIVO
+             ========================================= -->
+        <section id="perfil" class="min-h-[85vh] flex items-center py-12 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Presentación -->
+                    <div class="lg:col-span-7 space-y-6 reveal active">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-mono">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                            </span>
+                            Disponible para oportunidades tecnológicas
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-white">
+                            Juan Alexander <br>
+                            <span class="gradient-text">Noteno Medina</span>
+                        </h1>
+
+                        <p class="font-heading text-base sm:text-xl text-cyan-300 font-semibold">
+                            Ingeniero de Sistemas Titulado &amp; Técnico en Administración de Empresas
+                        </p>
+
+                        <!-- Resumen ejecutivo conciso -->
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Profesional proactivo y orientado a resultados, especializado en tecnologías de la información, gestión empresarial y análisis de datos. Enfocado en la innovación y el desarrollo de soluciones tecnológicas que optimizan procesos organizacionales.
+                        </p>
+
+                        <!-- Efecto Typing -->
+                        <div class="h-8 flex items-center text-sm sm:text-base">
+                            <span class="font-mono text-cyan-400 mr-2">&gt;_</span>
+                            <span id="typing-text" class="font-mono text-slate-200"></span>
+                            <span class="typing-cursor"></span>
+                        </div>
+
+                        <!-- Datos rápidos -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm font-mono text-slate-300">
+                            <span class="glass-card px-3.5 py-2 rounded-lg flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-cyan-400"></i> Lima, Perú
+                            </span>
+                            <button onclick="copyToClipboard('980246587', 'Celular copiado')" class="glass-card px-3.5 py-2 rounded-lg flex items-center gap-2 hover:text-cyan-300 cursor-pointer" title="Copiar celular">
+                                <i class="fa-solid fa-phone text-blue-400"></i> 980246587
+                            </button>
+                            <button onclick="copyToClipboard('juannoteno32@gmail.com', 'Correo copiado')" class="glass-card px-3.5 py-2 rounded-lg flex items-center gap-2 hover:text-cyan-300 cursor-pointer" title="Copiar correo">
+                                <i class="fa-solid fa-envelope text-violet-400"></i> juannoteno32@gmail.com
+                            </button>
+                        </div>
+
+                        <!-- CTAs -->
+                        <div class="flex flex-wrap gap-4 pt-3 no-print">
+                            <a href="#proyectos" class="btn-cyber px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-600 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition-transform">
+                                <i class="fa-solid fa-rocket"></i> Ver Proyectos
+                            </a>
+                            <a href="#contacto" class="px-6 py-3 rounded-xl border border-cyan-400/40 bg-cyan-500/5 text-cyan-300 font-semibold text-sm flex items-center gap-2 hover:bg-cyan-500/15 transition-colors">
+                                <i class="fa-solid fa-terminal"></i> Contacto / Consola
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Métricas Rápidas (compacto, sin repetir párrafos) -->
+                    <div class="lg:col-span-5 reveal active">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyan-400/25">
+                            <div class="flex items-center justify-between border-b border-slate-700/60 pb-4 mb-6">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                                </div>
+                                <span class="font-mono text-xs text-cyan-400">SYSTEM_METRICS.JSON</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-cyan-500/20 text-center">
+                                    <div class="font-display font-bold text-2xl sm:text-3xl text-cyan-400 counter" data-target="2026">0</div>
+                                    <div class="text-xs text-white mt-1 font-semibold">Titulado</div>
+                                    <div class="font-mono text-[10px] text-slate-400">UCV</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-blue-500/20 text-center">
+                                    <div class="font-display font-bold text-2xl sm:text-3xl text-blue-400"><span class="counter" data-target="320">0</span> hrs</div>
+                                    <div class="text-xs text-white mt-1 font-semibold">Cisco CCNA</div>
+                                    <div class="font-mono text-[10px] text-slate-400">CyberOps</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-emerald-500/20 text-center">
+                                    <div class="font-display font-bold text-2xl sm:text-3xl text-emerald-400"><span class="counter" data-target="5">0</span>+</div>
+                                    <div class="text-xs text-white mt-1 font-semibold">Proyectos</div>
+                                    <div class="font-mono text-[10px] text-slate-400">Tecnológicos</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-violet-500/20 text-center">
+                                    <div class="font-display font-bold text-2xl sm:text-3xl text-violet-400">B1</div>
+                                    <div class="text-xs text-white mt-1 font-semibold">Inglés MCER</div>
+                                    <div class="font-mono text-[10px] text-slate-400">480 hrs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             2. EXPERIENCIA LABORAL (TIMELINE CONSOLIDADO)
+             ========================================= -->
+        <section id="experiencia" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// 01. Trayectoria Profesional</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">Experiencia Laboral</h2>
+                </div>
+                    <!-- Gestión de Proyectos / Municipalidad -->
+                    <div class="relative pl-8 sm:pl-12 reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-violet-500 shadow-[0_0_15px_rgba(139,92,246,0.8)]"></span>
+                        <div class="glass-card rounded-2xl p-6 sm:p-7">
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">Mar 2024 &amp; Dic 2024</span>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white mt-3">Gestión Administrativa / Planillas Electrónicas</h3>
+                            <p class="text-violet-400 font-medium text-sm">Municipalidad Provincial de Hualgayoc</p>
+                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                                Coordinación de actividades, control riguroso de documentos y apoyo en la gestión administrativa mediante software de gestión de proyectos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Gerencia de Rentas y Tributación -->
+                    <div class="relative pl-8 sm:pl-12 reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.8)]"></span>
+                        <div class="glass-card rounded-2xl p-6 sm:p-7">
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">2021</span>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white mt-3">Asistente de Rentas y Tributación</h3>
+                            <p class="text-emerald-400 font-medium text-sm">Gerencia de Rentas y Tributación</p>
+                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                                Atención al cliente, prevención sobre rentas a colaboradores y elaboración de reportes de saberes previos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             3. PROYECTOS DESTACADOS
+             ========================================= -->
+        <section id="proyectos" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// 02. Portafolio Técnico</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">Proyectos Destacados</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Proyecto Nuevo: Sistema de Inventario para Licorería -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal group border-emerald-400/30">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Nuevo • Web App</span>
+                                <i class="fa-solid fa-wine-bottle text-2xl text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Sistema de Inventario para Licorería</h3>
+                            <p class="text-emerald-400 text-xs font-mono mb-3">Control de Stock &amp; Ventas</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Plataforma web de gestión y control de stock para licorería, con registro de entradas/salidas, control de productos por categoría, alertas de stock mínimo y reportes de ventas e inventario.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-700/60">
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-emerald-300">Web App</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-cyan-300">SQL</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-blue-300">Control de Stock</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-violet-300">Gestión</span>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto Nuevo: Página Web para Pastelería -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal group border-violet-400/30">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">Nuevo • UI/UX</span>
+                                <i class="fa-solid fa-cake-candles text-2xl text-violet-400 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Página Web para Pastelería</h3>
+                            <p class="text-violet-400 text-xs font-mono mb-3">Catálogo Interactivo &amp; Pedidos</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Sitio web moderno y responsivo para pastelería con catálogo interactivo de tortas y postres, galería visual atractiva, diseño orientado a conversión y sección de pedidos/contacto directo.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-700/60">
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-cyan-300">HTML/CSS/JS</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-violet-300">UI/UX</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-emerald-300">E-commerce / Catálogo</span>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2025 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">2025</span>
+                                <i class="fa-solid fa-gears text-2xl text-blue-400 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Sistema Web Avanzado de Control y Optimización de Procesos Operativos</h3>
+                            <p class="text-cyan-400 text-xs font-mono mb-3">MPC Ingenieros S.A.C.</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Solución digital orientada a estandarizar flujos operativos, reducir tiempos administrativos y mejorar la trazabilidad interna en tiempo real.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-700/60">
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-blue-300">Automatización</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-emerald-300">En Producción</span>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2024 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">2024</span>
+                                <i class="fa-solid fa-boxes-stacked text-2xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Sistema Web de Registro de Inventario</h3>
+                            <p class="text-cyan-400 text-xs font-mono mb-3">MPC Ingenieros S.A.C.</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Centralización de existencias con base de datos estructurada para agilizar consultas, auditorías y el control exacto de activos y materiales.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-700/60">
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-cyan-300">Gestión de Datos</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-emerald-300">En Producción</span>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2023 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">2023</span>
+                                <i class="fa-solid fa-face-viewfinder text-2xl text-violet-400 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">Proyecto RENASIC</h3>
+                            <p class="text-violet-400 text-xs font-mono mb-3">Producción Científica</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Investigación aplicada en tecnologías de reconocimiento facial para la identificación automatizada y el fortalecimiento de soluciones inteligentes.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-700/60">
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-violet-300">Reconocimiento Facial</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-cyan-300">Investigación</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             4. FORMACIÓN ACADÉMICA
+             ========================================= -->
+        <section id="educacion" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// 03. Grados y Títulos</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">Formación Académica</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Título Profesional de Ingeniero de Sistemas</h3>
+                            <p class="text-cyan-400 text-sm font-medium mt-1">Universidad César Vallejo</p>
+                            <p class="font-mono text-xs text-slate-400 mt-2">Otorgado: 30/01/2026 &nbsp;|&nbsp; Res. N° 0017-2026-UCV &nbsp;|&nbsp; Sustentación de Tesis</p>
+                        </div>
+                        <span class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 self-start sm:self-center shrink-0">2026</span>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Bachiller en Ingeniería de Sistemas</h3>
+                            <p class="text-blue-400 text-sm font-medium mt-1">Universidad César Vallejo</p>
+                            <p class="font-mono text-xs text-slate-400 mt-2">Otorgado: 30/09/2025 &nbsp;|&nbsp; Res. N° 0616-2025-UCV</p>
+                        </div>
+                        <span class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30 self-start sm:self-center shrink-0">2025</span>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Profesional Técnico en Administración de Empresas</h3>
+                            <p class="text-violet-400 text-sm font-medium mt-1">I.E.S.T.P. Beta Computer</p>
+                            <p class="font-mono text-xs text-slate-400 mt-2">Expedido: 26/01/2023 &nbsp;|&nbsp; Reg. MINEDU N° M29202303535</p>
+                        </div>
+                        <span class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30 self-start sm:self-center shrink-0">2023</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             5. CERTIFICACIONES Y CAPACITACIÓN
+             ========================================= -->
+        <section id="certificaciones" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// 04. Especialización</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">Certificaciones y Capacitación</h2>
+                </div>
+
+                <!-- Filtros -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal no-print">
+                    <button class="cert-filter active px-4 py-2 rounded-full text-xs sm:text-sm font-mono border border-cyan-400 bg-cyan-500/20 text-cyan-200 transition-all" data-filter="all">Todas</button>
+                    <button class="cert-filter px-4 py-2 rounded-full text-xs sm:text-sm font-mono border border-slate-700 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 transition-all" data-filter="redes">Redes y Ciberseguridad</button>
+                    <button class="cert-filter px-4 py-2 rounded-full text-xs sm:text-sm font-mono border border-slate-700 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 transition-all" data-filter="soporte">Soporte TI</button>
+                    <button class="cert-filter px-4 py-2 rounded-full text-xs sm:text-sm font-mono border border-slate-700 bg-slate-900/60 text-slate-300 hover:border-cyan-400/50 transition-all" data-filter="complementarias">Complementarias</button>
+                </div>
+
+                <!-- Grid de Certificaciones -->
+                <div id="cert-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Cisco 1 -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal" data-category="redes">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Redes y Ciberseguridad</span>
+                            <span class="font-mono text-xs text-slate-400">2022</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-sm text-white leading-snug">Cisco CCNA I 7.0: Introduction to Networks (ITN)</h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">80 hrs</span>
+                            <span class="text-emerald-400">Nota: 14</span>
+                        </div>
+                    </div>
+
+                    <!-- Cisco 2 -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal" data-category="redes">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Redes y Ciberseguridad</span>
+                            <span class="font-mono text-xs text-slate-400">2023</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-sm text-white leading-snug">Cisco CCNA II 7.0: Switching, Routing &amp; Wireless Essentials (SRWE)</h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">80 hrs</span>
+                            <span class="text-emerald-400">Nota: 14</span>
+                        </div>
+                    </div>
+
+                    <!-- Cisco 3 -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal" data-category="redes">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Redes y Ciberseguridad</span>
+                            <span class="font-mono text-xs text-slate-400">2023</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-sm text-white leading-snug">Cisco CCNA III 7.0: Enterprise Networking, Security &amp; Automation (ENSA)</h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">80 hrs</span>
+                            <span class="text-emerald-400">Nota: 16</span>
+                        </div>
+                    </div>
+
+                    <!-- Cisco 4 -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal" data-category="redes">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-400/30">CyberOps</span>
+                            <span class="font-mono text-xs text-slate-400">2024</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-sm text-white leading-snug">Cisco CCNA IV 1.1: CyberOps Associate</h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">80 hrs</span>
+                            <span class="text-emerald-400">Nota: 15</span>
+                        </div>
+                    </div>
+
+                    <!-- Help Desk Consolidado (UNA sola tarjeta) -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal sm:col-span-2" data-category="soporte">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-400/30">Soporte TI</span>
+                            <span class="font-mono text-xs text-slate-400">2022 – 2023</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-base text-white">Asistente de Help Desk — UCV</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            Cuenta con <strong class="text-white">3 certificados intermedios</strong> emitidos por la Facultad de Ingeniería y Arquitectura (Res. N° 239-2022, N° 243-2022 y N° 210-2023).
+                        </p>
+                    </div>
+
+                    <!-- Inglés B1 -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal" data-category="complementarias">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Complementarias</span>
+                            <span class="font-mono text-xs text-slate-400">480 hrs</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-sm text-white leading-snug">Inglés Nivel B1 (MCER) — Centro de Idiomas UCV</h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/60 text-[11px] font-mono text-slate-400">
+                            Inglés I–VI • Const. CID-2022-01-LN-3145
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal" data-category="complementarias">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Complementarias</span>
+                            <span class="font-mono text-xs text-slate-400">May–Jun 2023</span>
+                        </div>
+                        <h3 class="font-heading font-semibold text-sm text-white leading-snug">Taller: Potencia tu marca mediante LinkedIn — UCV</h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/60 text-[11px] font-mono text-emerald-400">
+                            Marca Personal &amp; Empleabilidad
+                        </div>
+                    </div>
+
+                    <!-- Biblioteca Virtual -->
+                    <div class="cert-card glass-card rounded-2xl p-5 reveal sm:col-span-2 lg:col-span-4" data-category="complementarias">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">Complementarias</span>
+                                <h3 class="font-heading font-semibold text-sm text-white">Biblioteca Virtual, Turnitin y Repositorio Institucional — UCV</h3>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400 shrink-0">Dic 2020</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             6. HABILIDADES TÉCNICAS & IDIOMAS
+             ========================================= -->
+        <section id="habilidades" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// 05. Tech Stack &amp; Idiomas</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">Habilidades Técnicas e Idiomas</h2>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-10 space-y-6 reveal" id="skills-container">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-heading font-semibold text-white">Cisco Packet Tracer</span>
+                            <span class="font-mono text-xs text-cyan-400">Intermedio</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar-fill h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" data-width="70%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-heading font-semibold text-white">Microsoft Office</span>
+                            <span class="font-mono text-xs text-blue-400">Intermedio</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar-fill h-full bg-gradient-to-r from-blue-400 to-violet-500 rounded-full" data-width="70%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-heading font-semibold text-white">Inglés</span>
+                            <span class="font-mono text-xs text-emerald-400">Intermedio / B1 MCER</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar-fill h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full" data-width="75%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-heading font-semibold text-white">Python</span>
+                            <span class="font-mono text-xs text-cyan-300">Básico</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar-fill h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full" data-width="40%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-heading font-semibold text-white">SQL</span>
+                            <span class="font-mono text-xs text-blue-300">Básico</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar-fill h-full bg-gradient-to-r from-blue-500 to-violet-400 rounded-full" data-width="40%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-heading font-semibold text-white">Unity</span>
+                            <span class="font-mono text-xs text-violet-300">Básico</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar-fill h-full bg-gradient-to-r from-violet-500 to-cyan-400 rounded-full" data-width="35%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             7. CONTACTO Y MINI TERMINAL INTERACTIVA
+             ========================================= -->
+        <section id="contacto" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// 06. Conexión</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">Contacto</h2>
+                </div>
+
+                <!-- Tarjetas de contacto -->
+                <div class="grid md:grid-cols-2 max-w-3xl mx-auto gap-6 mb-8 reveal">
+                    <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-3">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <h3 class="font-heading font-semibold text-white mb-1">Correo Electrónico</h3>
+                        <p class="font-mono text-xs sm:text-sm text-slate-300 mb-4">juannoteno32@gmail.com</p>
+                        <div class="flex gap-2 mt-auto no-print">
+                            <button onclick="copyToClipboard('juannoteno32@gmail.com', 'Correo copiado')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-mono transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i> Copiar
+                            </button>
+                            <a href="mailto:juannoteno32@gmail.com" class="px-4 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-200 text-xs font-mono transition-colors">
+                                Enviar <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl mb-3">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h3 class="font-heading font-semibold text-white mb-1">Celular / WhatsApp</h3>
+                        <p class="font-mono text-sm text-slate-300 mb-4">980246587</p>
+                        <div class="flex gap-2 mt-auto no-print">
+                            <button onclick="copyToClipboard('980246587', 'Celular copiado')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-mono transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i> Copiar
+                            </button>
+                            <a href="https://wa.me/51980246587" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-mono transition-colors">
+                                <i class="fa-brands fa-whatsapp mr-1"></i> Chat
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badge único y discreto de verificación -->
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-mono">
+                        <i class="fa-solid fa-shield-check text-emerald-400 text-sm shrink-0"></i>
+                        <span>Certificado Único Laboral vigente (Nov 2026 – Feb 2027): Sin antecedentes policiales, judiciales ni penales</span>
+                    </div>
+                </div>
+
+                <!-- Mini Terminal Interactiva -->
+                <div id="terminal-section" class="max-w-4xl mx-auto glass-card rounded-2xl overflow-hidden border border-cyan-400/30 reveal no-print">
+                    <div class="bg-slate-900/90 px-4 py-3 border-b border-slate-700/70 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <span class="ml-2 font-mono text-xs text-slate-400">juan@noteno-dev:~</span>
+                        </div>
+                        <span class="font-mono text-[10px] text-cyan-400">INTERACTIVE SHELL</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 bg-[#060a17]/95 font-mono text-xs sm:text-sm">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button onclick="runCommand('help')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-200 hover:border-cyan-400 transition-colors">help</button>
+                            <button onclick="runCommand('perfil')" class="px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/25 transition-colors">perfil</button>
+                            <button onclick="runCommand('experiencia')" class="px-2.5 py-1 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 hover:bg-blue-500/25 transition-colors">experiencia</button>
+                            <button onclick="runCommand('proyectos')" class="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-colors">proyectos</button>
+                            <button onclick="runCommand('skills')" class="px-2.5 py-1 rounded bg-violet-500/10 border border-violet-500/30 text-violet-300 hover:bg-violet-500/25 transition-colors">skills</button>
+                            <button onclick="runCommand('contacto')" class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 transition-colors">contacto</button>
+                            <button onclick="runCommand('verificacion')" class="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-colors">verificacion</button>
+                            <button onclick="runCommand('clear')" class="px-2.5 py-1 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 transition-colors">clear</button>
+                        </div>
+
+                        <div id="terminal-output" class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-300 min-h-[130px] max-h-[240px] overflow-y-auto leading-relaxed whitespace-pre-line mb-3">
+<span class="text-emerald-400">juan@noteno-dev:~$</span> Sistema listo. Escribe <span class="text-cyan-400">help</span> o haz clic en un comando.
+                        </div>
+
+                        <form id="terminal-form" class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus-within:border-cyan-400/60">
+                            <span class="text-emerald-400 shrink-0">&gt;</span>
+                            <input id="terminal-input" type="text" autocomplete="off" placeholder="Escribe un comando (ej. help, perfil, skills)..." class="w-full bg-transparent text-white outline-none text-xs sm:text-sm font-mono placeholder:text-slate-500">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer minimalista -->
+    <footer class="relative z-10 border-t border-cyan-500/15 bg-[#050816]/90 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-400 font-mono">
+            © 2026 <span class="text-white font-semibold">Juan Alexander Noteno Medina</span>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT INTERACTIVO
+         ========================================= -->
+    <script>
+        // 1. Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Typing Effect
+        const phrases = [
+            "Optimización de procesos organizacionales",
+            "Redes Cisco CCNA & CyberOps",
+            "Desarrollo de sistemas web",
+            "Análisis de datos & gestión de TI"
+        ];
+        let phraseIndex = 0, charIndex = 0, isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeLoop() {
+            const current = phrases[phraseIndex];
+            typingEl.textContent = isDeleting
+                ? current.substring(0, --charIndex)
+                : current.substring(0, ++charIndex);
+
+            let speed = isDeleting ? 35 : 60;
+            if (!isDeleting && charIndex === current.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 350;
+            }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // 3. Copiar al portapapeles + Toast
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copiado al portapapeles');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2500);
+        }
+
+        // 4. Filtro de certificaciones
+        const filterBtns = document.querySelectorAll('.cert-filter');
+        const certCards = document.querySelectorAll('.cert-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'border-cyan-400', 'bg-cyan-500/20', 'text-cyan-200');
+                    b.classList.add('border-slate-700', 'bg-slate-900/60', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-cyan-400', 'bg-cyan-500/20', 'text-cyan-200');
+                btn.classList.remove('border-slate-700', 'bg-slate-900/60', 'text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                certCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // 5. Mini Terminal Interactiva
+        const commandResponses = {
+            help: `<span class="text-cyan-400">Comandos disponibles:</span>
+• perfil        - Resumen profesional
+• experiencia   - Trayectoria laboral consolidada
+• proyectos     - Lista de 5 proyectos destacados
+• skills        - Habilidades técnicas e idiomas
+• contacto      - Correo, celular y ubicación
+• verificacion  - Estado del Certificado Único Laboral
+• clear         - Limpiar la terminal`,
+            perfil: `<span class="text-cyan-400">[PERFIL]</span>
+Juan Alexander Noteno Medina
+Ingeniero de Sistemas Titulado (UCV, 2026) & Técnico en Administración de Empresas (Beta Computer, 2023).
+Ciudad: Lima, Perú.`,
+            experiencia: `<span class="text-blue-400">[EXPERIENCIA]</span>
+• Sep 2024 – Jun 2025: MPC Ingenieros S.A.C. | Asistente de Informática (Prácticas I y II)
+• 2024 – 2025: Gestión de Proyectos | Asistente en Gestión Administrativa
+• Mar & Dic 2024: Municipalidad Provincial de Hualgayoc (RUC: 20148260843)
+• 2021: Gerencia de Rentas y Tributación | Asistente de Rentas y Tributación`,
+            proyectos: `<span class="text-emerald-400">[PROYECTOS DESTACADOS (5)]</span>
+1. Sistema de Inventario para Licorería (Web App, SQL, Control de Stock)
+2. Página Web para Pastelería (HTML/CSS/JS, UI/UX, Catálogo)
+3. Sistema Web Avanzado de Control y Optimización de Procesos (MPC, 2025)
+4. Sistema Web de Registro de Inventario (MPC, 2024)
+5. Proyecto RENASIC - Reconocimiento Facial (2023)`,
+            skills: `<span class="text-violet-400">[HABILIDADES]</span>
+• Cisco Packet Tracer: Intermedio
+• Microsoft Office: Intermedio
+• Inglés: Intermedio / B1 MCER (480 hrs)
+• Python: Básico | SQL: Básico | Unity: Básico`,
+            contacto: `<span class="text-amber-400">[CONTACTO]</span>
+• Correo: juannoteno32@gmail.com
+• Celular: 980246587
+• Ubicación: Lima, Perú`,
+            verificacion: `<span class="text-emerald-400">[VERIFICACIÓN OFICIAL]</span>
+Certificado Único Laboral vigente (Nov 2026 – Feb 2027):
+Sin antecedentes policiales, judiciales ni penales.`
+        };
+
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+
+        function runCommand(rawCmd) {
+            const cmd = rawCmd.trim().toLowerCase();
+            if (!cmd) return;
+            if (cmd === 'clear') {
+                terminalOutput.innerHTML = `<span class="text-emerald-400">juan@noteno-dev:~$</span> Terminal limpia. Escribe <span class="text-cyan-400">help</span> para ver los comandos.`;
+                return;
+            }
+            const response = commandResponses[cmd] || `<span class="text-rose-400">Comando no reconocido:</span> "${cmd}". Escribe <span class="text-cyan-400">help</span>.`;
+            terminalOutput.innerHTML = `<span class="text-emerald-400">juan@noteno-dev:~$</span> ${cmd}\n\n${response}`;
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            runCommand(terminalInput.value);
+            terminalInput.value = '';
+        });
+
+        // 6. Contadores y Scroll Reveal
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = Math.max(target / 45, 1);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 25);
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.id === 'skills-container') {
+                        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 7. Canvas interactivo de partículas
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const mouse = { x: null, y: null, radius: 130 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 85);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.14 - dist / 900})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = particles[a].x - mouse.x;
+                    const dy = particles[a].y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${0.35 - dist / 400})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = () => {
+            initParticles();
+            animateParticles();
+            animateCounters();
+        };
+    </script>
+</body>
+</html>
